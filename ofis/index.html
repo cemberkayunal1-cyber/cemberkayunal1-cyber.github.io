@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deniz Altı Ajan Ofisi</title>
+<title>Deniz Altı Oyun Stüdyosu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: oyun gibi, ferah, deniz altı; sakin ama canlı
-   IDEA: cam kubbeli deniz altı ofisi — her masada bir yapay zekâ ajanı
+   IDEA: cam kubbeli deniz altı oyun stüdyosu — her masada bir yapay zekâ ajanı
    PICTURE: tam ekran 3D sahne; kubbe, departmanlar, kaplumbağa, kabarcıklar
    COLOUR and TYPE: turkuaz su, beyaz masalar, lacivert kartlar, sarı vurgu; Oswald + Inter
    LAYOUT: sahne her yeri kaplar; üstte araç çubuğu, sağda kart, altta akış */
@@ -33,6 +33,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 #stats .tk{grid-column:1/-1;border-top:1px solid #2a3d55;margin-top:6px;padding-top:6px;font:600 13px Inter;color:var(--acc);text-align:right}
 #brand{position:fixed;left:14px;top:58px;z-index:4;max-width:340px}
 #brand h1{margin:0;font:700 clamp(26px,4vw,40px)/1.02 Oswald,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,40,60,.35)}
+#brand .proj{margin-top:8px;background:rgba(15,27,43,.82);color:#eaf6ff;font:600 12.5px Inter;padding:5px 10px;border-radius:6px;display:inline-block}
 #brand p{margin:6px 0 0;display:inline-block;background:var(--acc);color:#111;font:700 13px Oswald,sans-serif;padding:3px 10px;letter-spacing:.03em}
 #card,#panel{position:fixed;right:12px;bottom:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 190px);overflow:auto;background:var(--navy);border-left:5px solid var(--acc);border-radius:10px;padding:16px 18px;z-index:6;box-shadow:0 10px 30px rgba(0,20,40,.45);display:none}
 #panel{left:50%;right:auto;transform:translateX(-50%);bottom:auto;top:60px;width:min(560px,calc(100% - 24px));max-height:calc(100% - 80px)}
@@ -59,7 +60,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;b
 #feed b{color:var(--acc);font-weight:600}
 #note{position:fixed;left:50%;bottom:4px;transform:translateX(-50%);font-size:11px;color:#0b3a4a;z-index:2;white-space:nowrap}
 #load{position:fixed;inset:0;display:grid;place-items:center;font:700 22px Oswald;color:#fff;background:#4fb8cf;z-index:20}
-@media(max-width:700px){#top{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;left:10px;right:10px;transform:none;max-width:none;scrollbar-width:none}#top .pill{flex:none}#brand{top:58px}#brand h1{font-size:22px}#brand p{font-size:11px}#stats{top:58px;padding:6px 10px}#note{white-space:normal;width:94%;text-align:center}#stats div{font-size:17px}#feed{display:none}#card{max-height:55%}.pill{padding:0 10px;font-size:12px}}
+@media(max-width:700px){#top{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;left:10px;right:10px;transform:none;max-width:none;scrollbar-width:none}#top .pill{flex:none}#brand{top:58px;max-width:calc(100% - 200px)}#brand h1{font-size:20px}#brand .proj{font-size:11px}#brand p{font-size:11px}#stats{top:58px;padding:6px 10px}#note{white-space:normal;width:94%;text-align:center}#stats div{font-size:17px}#feed{display:none}#card{max-height:55%}.pill{padding:0 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -72,9 +73,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;b
   <button class="pill" data-p="cost">Maliyet</button>
   <button class="pill" data-p="cal"><span class="dot"></span>Takvim</button>
   <button class="pill" data-p="apr">Onay bekleyenler <b id="apn">0</b></button>
-  <button class="pill" id="ceoBtn">CEO'ya görev ver</button>
+  <button class="pill" id="ceoBtn">Direktöre görev ver</button>
 </nav>
-<header id="brand"><h1>16 çalışanım var</h1><p>HİÇBİRİ İNSAN DEĞİL</p></header>
+<header id="brand"><h1>Oyun stüdyomda 16 kişi çalışıyor</h1><p>HİÇBİRİ İNSAN DEĞİL</p><div class="proj">Proje: Galerici: Araba Ticareti · 1.3 güncellemesi</div></header>
 <aside id="stats" aria-label="Ofis durumu">
   <div id="sW">0</div><div id="sS">0</div><div id="sA">0</div>
   <small>çalışıyor</small><small>uyuyor</small><small>onay</small>
@@ -95,41 +96,41 @@ const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.len
 
 // ---------- Ekip ----------
 const DEPTS=[
- {k:'yon',n:'YÖNETİM',x:3,z:3,r:0,a:[['CEO','Tek muhatabım · işi ekibe dağıtır','Fable 5.2',['Günlük planı hazırladı','Ekibe görev dağıttı','Haftalık raporu derledi']]]},
- {k:'alt',n:'ALTYAPI',x:10,z:16,r:-0.35,a:[
-  ['Otomasyon Geliştirici','Otomasyonları durmadan geliştirir','Opus 5.5',['Sipariş akışını otomatikleştirdi','Zamanlanmış görevi onardı']],
-  ['Arayüz Geliştirici','Paneli ve ekranları tasarlar','Sonnet 5.5',['Onay ekranını yeniledi','Mobil görünümü düzeltti']],
-  ['Entegrasyon Geliştirici','Dış servisleri ofise bağlar','Opus 5.5',['Trendyol API bağlantısını kurdu','Webhook ekledi']],
-  ['Sistem Yöneticisi','Sunucunun bakımını yapar','Haiku 5.5',['Yedekleri kontrol etti','Disk alanını temizledi']],
-  ['Test Uzmanı','Her güncellemeyi test eder','Sonnet 5.5',['Ödeme akışını test etti','3 hata raporladı']]]},
- {k:'mus',n:'MÜŞTERİ İLİŞKİLERİ',x:-12,z:11,r:0.45,a:[
-  ['Müşteri Temsilcisi','Mesajlara ve yorumlara cevap verir','Sonnet 5.5',['14 mesaja cevap verdi','İade talebini çözdü']],
-  ['Kontrol Uzmanı','Her işi yayından önce denetler','Opus 5.5',['Kaynakları tek tek doğruladı','Videodaki yazım hatasını yakaladı']]]},
- {k:'rek',n:'REKLAM',x:-19,z:-3,r:1.2,a:[
-  ['Meta Reklam Uzmanı','Reklamları izler, öneri getirir','Sonnet 5.5',['Kampanya performansını raporladı','Kitle önerisi hazırladı']],
-  ['ADS Uzmanı','Google reklamlarını yönetir','Sonnet 5.5',['Anahtar kelimeleri güncelledi','Teklifleri ayarladı']]]},
- {k:'paz',n:'PAZARLAMA',x:-6,z:-17,r:0.2,a:[
-  ['Rakip Analizi','Rakipleri analiz eder','Sonnet 5.5',['Rakip fiyatlarını taradı','Yeni rakip kampanyası buldu']],
-  ['Görsel Üretim Uzmanı','Görselleri üretir','Sonnet 5.5',['6 ürün görseli üretti','Kapak görseli hazırladı']],
-  ['Senarist','Video senaryolarını yazar','Opus 5.5',['Kısa video senaryosu yazdı','Kanca cümleleri önerdi']],
-  ['Video Editörü','Videoları kurgular','Sonnet 5.5',['Reels videosunu kurguladı','Altyazı ekledi']],
-  ['Sosyal Medya','Paylaşım takvimini yürütür','Haiku 5.5',['3 paylaşımı planladı','Yorumları özetledi']]]},
- {k:'eti',n:'E-TİCARET',x:15,z:-9,r:-0.6,a:[
-  ['Depocu','Stokları takip eder','Haiku 5.5',['Stok sayımını güncelledi','Kritik stok uyarısı verdi']],
-  ['Trendyol Uzmanı','Mağaza ve listelemeleri yönetir','Sonnet 5.5',['Ürün açıklamalarını iyileştirdi','Kampanyaya katıldı']]]}
+ {k:'yon',n:'YÖNETİM',x:3,z:3,r:0,a:[['Stüdyo Direktörü','Tek muhatabım · işi ekibe dağıtır','Fable 5.2',['Sprint planını hazırladı','Ekibe görev dağıttı','Haftalık yapım raporunu derledi']]]},
+ {k:'tas',n:'OYUN TASARIMI',x:-6,z:-17,r:0.2,a:[
+  ['Baş Oyun Tasarımcısı','Oyunun çekirdek döngüsünü tasarlar','Opus 5.5',['Araba alım-satım döngüsünü dengeledi','Yeni pazarlık mekaniği tasarladı','Oyun tasarım belgesini güncelledi']],
+  ['Seviye Tasarımcısı','Galerileri ve şehir bölgelerini kurar','Sonnet 5.5',['Yeni şehir bölgesini planladı','Galeri yerleşimini yeniledi']],
+  ['Ekonomi Tasarımcısı','Fiyatları, ödülleri ve ilerlemeyi dengeler','Opus 5.5',['Araba fiyat eğrilerini ayarladı','Günlük ödül tablosunu hazırladı']],
+  ['Anlatı Yazarı','Karakterleri, diyalogları ve görevleri yazar','Opus 5.5',['Müşteri diyaloglarını yazdı','Yeni görev zinciri kurguladı']]]},
+ {k:'san',n:'SANAT',x:10,z:16,r:-0.35,a:[
+  ['Konsept Sanatçısı','Arabaların ve galerinin görsel dilini çizer','Sonnet 5.5',['Klasik araba konseptleri çizdi','Galeri renk paletini belirledi']],
+  ['3D Modelci','Araba ve mekân modellerini üretir','Sonnet 5.5',['Yeni sedan modelini bitirdi','Düşük poligonlu galeri setini hazırladı']],
+  ['Animatör','Karakter ve araç animasyonlarını yapar','Sonnet 5.5',['Kapı açılma animasyonunu yaptı','Satıcı el hareketlerini canlandırdı']],
+  ['UI/UX Tasarımcısı','Menüleri ve oyun arayüzünü tasarlar','Sonnet 5.5',['Pazarlık ekranını yeniledi','Mağaza menüsünü sadeleştirdi']]]},
+ {k:'prg',n:'PROGRAMLAMA',x:15,z:-9,r:-0.6,a:[
+  ['Oynanış Programcısı','Mekanikleri koda döker','Opus 5.5',['Pazarlık sistemini kodladı','Araba muayene mekaniğini ekledi']],
+  ['Motor ve Performans Programcısı','Oyunu hızlı ve akıcı tutar','Opus 5.5',['Yükleme süresini kısalttı','Eski telefonlarda FPS sorununu çözdü']],
+  ['Sunucu ve Entegrasyon Programcısı','Kayıt, reklam ve satın alma servislerini bağlar','Sonnet 5.5',['Bulut kaydını bağladı','Reklam SDK sürümünü güncelledi']]]},
+ {k:'ses',n:'SES',x:-19,z:-3,r:1.2,a:[
+  ['Ses Tasarımcısı','Efektleri ve ortam seslerini üretir','Sonnet 5.5',['Motor çalıştırma seslerini kaydetti','Kasa ve para efektlerini yaptı']],
+  ['Besteci','Oyun müziklerini besteler','Sonnet 5.5',['Galeri ana temasını besteledi','Pazarlık müziği hazırladı']]]},
+ {k:'yay',n:'TEST VE YAYIN',x:-12,z:11,r:0.45,a:[
+  ['QA Test Uzmanı','Her sürümü test eder, hata bulur','Haiku 5.5',['Yeni sürümde 7 hata buldu','Kayıt sistemini test etti']],
+  ['Yayın Yöneticisi','App Store sürümlerini ve mağaza sayfasını yönetir','Sonnet 5.5',['Sürüm notlarını hazırladı','Mağaza ekran görüntülerini güncelledi']],
+  ['Topluluk ve Analitik Uzmanı','Oyuncu yorumlarını ve verileri izler','Haiku 5.5',['App Store yorumlarını özetledi','Oyuncu kaybı noktalarını raporladı']]]}
 ];
 const agents=[];let idx=0;
-DEPTS.forEach(d=>d.a.forEach(a=>{agents.push({id:agents.length,name:a[0],desc:a[1],model:a[2],tasks:a[3],dept:d,num:a[0]==='CEO'?0:++idx,state:'sleep',until:0,tok:Math.round(rnd(0.3,9)*1e6),log:[]})}));
+DEPTS.forEach(d=>d.a.forEach(a=>{agents.push({id:agents.length,name:a[0],desc:a[1],model:a[2],tasks:a[3],dept:d,num:a[0]==='Stüdyo Direktörü'?0:++idx,state:'sleep',until:0,tok:Math.round(rnd(0.3,9)*1e6),log:[]})}));
 const ceo=agents[0];
-const KEY={reklam:'Meta Reklam Uzmanı',google:'ADS Uzmanı',video:'Video Editörü',senaryo:'Senarist',görsel:'Görsel Üretim Uzmanı',rakip:'Rakip Analizi',stok:'Depocu',trendyol:'Trendyol Uzmanı',müşteri:'Müşteri Temsilcisi',mesaj:'Müşteri Temsilcisi',test:'Test Uzmanı',sunucu:'Sistem Yöneticisi',otomasyon:'Otomasyon Geliştirici',entegrasyon:'Entegrasyon Geliştirici',arayüz:'Arayüz Geliştirici',paylaşım:'Sosyal Medya',instagram:'Sosyal Medya',kontrol:'Kontrol Uzmanı'};
+const KEY={tasarım:'Baş Oyun Tasarımcısı',mekanik:'Baş Oyun Tasarımcısı',seviye:'Seviye Tasarımcısı',harita:'Seviye Tasarımcısı',bölüm:'Seviye Tasarımcısı',fiyat:'Ekonomi Tasarımcısı',ekonomi:'Ekonomi Tasarımcısı',ödül:'Ekonomi Tasarımcısı',hikaye:'Anlatı Yazarı',diyalog:'Anlatı Yazarı',görev:'Anlatı Yazarı',konsept:'Konsept Sanatçısı',çizim:'Konsept Sanatçısı',model:'3D Modelci',araba:'3D Modelci',animasyon:'Animatör',arayüz:'UI/UX Tasarımcısı',menü:'UI/UX Tasarımcısı',ekran:'UI/UX Tasarımcısı',kod:'Oynanış Programcısı',sistem:'Oynanış Programcısı',performans:'Motor ve Performans Programcısı',fps:'Motor ve Performans Programcısı',sunucu:'Sunucu ve Entegrasyon Programcısı',reklam:'Sunucu ve Entegrasyon Programcısı',satın:'Sunucu ve Entegrasyon Programcısı',ses:'Ses Tasarımcısı',efekt:'Ses Tasarımcısı',müzik:'Besteci',test:'QA Test Uzmanı',hata:'QA Test Uzmanı',sürüm:'Yayın Yöneticisi',mağaza:'Yayın Yöneticisi',yayın:'Yayın Yöneticisi',yorum:'Topluluk ve Analitik Uzmanı',oyuncu:'Topluluk ve Analitik Uzmanı',analiz:'Topluluk ve Analitik Uzmanı'};
 
 // ---------- Kalıcı veriler ----------
 const store={get(k,d){try{const v=localStorage.getItem('ofis_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ofis_'+k,JSON.stringify(v))}catch(e){}}};
-let mem=store.get('mem',['Marka dili: samimi, kısa cümleler.','Reklam günlük bütçe sınırı: 500 ₺.','Paylaşımlar yayından önce Kontrol Uzmanı onayından geçer.']);
+let mem=store.get('mem_studio',['Proje: Galerici: Araba Ticareti (iOS). İkinci el araba alıp satarak galeri büyütme oyunu.','Hedef: 1.3 güncellemesi — pazarlık sistemi ve yeni şehir bölgesi.','Görsel stil: sıcak renkli, düşük poligonlu, okunaklı arayüz.','Her sürüm yayından önce QA Test Uzmanı onayından geçer.']);
 let approvals=[
- {a:'Meta Reklam Uzmanı',t:'Günlük reklam bütçesini 500 ₺ → 750 ₺ çıkarma önerisi'},
- {a:'Senarist',t:'"Bir günde 3 araba" kısa video senaryosu yayına hazır'}];
-const CAL=[['09:00','Rakip Analizi','Rakip fiyat taraması'],['10:30','Sosyal Medya','Günün paylaşımı'],['13:00','Depocu','Stok kontrolü'],['16:00','Meta Reklam Uzmanı','Reklam performans raporu'],['18:00','CEO','Gün sonu özeti'],['03:00','Sistem Yöneticisi','Gece yedeği']];
+ {a:'Ekonomi Tasarımcısı',t:'Klasik arabaların satış kârını %15 artırma önerisi'},
+ {a:'Konsept Sanatçısı',t:'Yeni şehir bölgesi için 3 konsept çizimi seçimini bekliyor'}];
+const CAL=[['09:00','Stüdyo Direktörü','Günlük stand-up ve sprint kontrolü'],['10:00','Topluluk ve Analitik Uzmanı','Dünün oyuncu verileri ve yorumları'],['11:00','QA Test Uzmanı','Gece derlemesinin testi'],['14:00','Baş Oyun Tasarımcısı','Tasarım gözden geçirme'],['17:00','Yayın Yöneticisi','Sürüm hazırlık kontrolü'],['03:00','Oynanış Programcısı','Gece derlemesi (build)']];
 
 // ---------- Akış ----------
 const feedEl=$('#feed');
@@ -246,28 +247,30 @@ function select(a){sel=a;showCard(a);const p=new T.Vector3();a.g.getWorldPositio
 let flyTo=null;
 function hideCard(){sel=null;card.style.display='none'}
 function showCard(a){
+ const old=card.querySelector('input'),keep=old&&old.value,foc=old&&document.activeElement===old;
  card.style.display='block';panel.style.display='none';
  const kick=a===ceo?'YÖNETİCİ':'AJAN '+String(a.num).padStart(2,'0')+'/16';
  card.innerHTML='<button class="x" aria-label="Kapat">×</button><div class="kick">'+kick+' · '+esc(a.dept.n)+'</div><h2>'+esc(a.name.toLocaleUpperCase('tr-TR'))+'</h2><p class="sub">'+esc(a.desc)+'</p>'+
  '<div class="chips"><span class="chip">MODEL · '+esc(a.model.toLocaleUpperCase('tr-TR'))+'</span><span class="chip g">'+(a.state==='work'?'çalışıyor':'uyuyor')+' · bugün '+fmtT(a.tok)+'</span></div>'+
  (a.state==='work'?'<p class="sub">Şu an: '+esc(a.cur)+'</p>':'')+
- '<form class="row"><input name="t" placeholder="'+(a===ceo?'CEO\'ya görev yaz…':'Bu ajana görev yaz…')+'" aria-label="Görev" required><button class="btn">Gönder</button></form>'+
+ '<form class="row"><input name="t" placeholder="'+(a===ceo?'Direktöre görev yaz… (ör. yeni araba modeli)':'Bu ajana görev yaz…')+'" aria-label="Görev" required><button class="btn">Gönder</button></form>'+
  '<div class="btns"><button class="btn s" data-act="toggle">'+(a.state==='work'?'Uyut':'Uyandır')+'</button></div>'+
  '<ul class="log">'+(a.log.length?a.log.map(l=>'<li><time>'+l.t+'</time>'+esc(l.x)+'</li>').join(''):'<li>Bugün henüz kayıt yok.</li>')+'</ul>';
  card.querySelector('.x').onclick=hideCard;
+ if(old&&card.dataset.id==a.id){const ni=card.querySelector('input');ni.value=keep;if(foc)ni.focus()}card.dataset.id=a.id;
  card.querySelector('[data-act=toggle]').onclick=()=>{if(a.state==='work'){a.state='sleep';feed(a.name,'uykuya geçti')}else work(a,'Uyandırıldı, sıradaki işe bakıyor',8);showCard(a)};
- card.querySelector('form').onsubmit=e=>{e.preventDefault();const t=e.target.t.value.trim();if(!t)return;if(a===ceo)ceoTask(t);else work(a,t,rnd(10,18))};
+ card.querySelector('form').onsubmit=e=>{e.preventDefault();const t=e.target.t.value.trim();if(!t)return;e.target.t.value='';if(a===ceo)ceoTask(t);else work(a,t,rnd(10,18))};
 }
 function ceoTask(t){work(ceo,'Görevi aldı: '+t,4);const low=t.toLocaleLowerCase('tr-TR');const k=Object.keys(KEY).find(k=>low.includes(k));const to=agents.find(a=>a.name===(k?KEY[k]:pick(agents.slice(1)).name));
- setTimeout(()=>{feed('CEO','→ '+to.name+': '+t);work(to,t,rnd(12,20));setTimeout(()=>{approvals.push({a:to.name,t:'Tamamlandı, onayını bekliyor: '+t});updApr();feed(to.name,'işi bitirdi, onaya gönderdi')},rnd(12000,20000))},2500)}
+ setTimeout(()=>{feed(ceo.name,'→ '+to.name+': '+t);work(to,t,rnd(12,20));setTimeout(()=>{approvals.push({a:to.name,t:'Tamamlandı, onayını bekliyor: '+t});updApr();feed(to.name,'işi bitirdi, onaya gönderdi')},rnd(12000,20000))},2500)}
 function openPanel(k){hideCard();panel.style.display='block';let h='<button class="x" aria-label="Kapat">×</button>';
  if(k==='mem'){h+='<div class="kick">ORTAK HAFIZA</div><h2>Hafıza</h2><p class="sub">Tüm ajanların bildiği kurallar. Bu tarayıcıda saklanır.</p><ul class="log">'+mem.map((m,i)=>'<li style="display:flex;gap:8px;align-items:center"><span style="flex:1">'+esc(m)+'</span><button class="btn s" data-del="'+i+'" aria-label="Sil">Sil</button></li>').join('')+'</ul><form class="row"><input name="t" placeholder="Yeni not ekle…" required aria-label="Yeni not"><button class="btn">Ekle</button></form>'}
  if(k==='cost'){const tot=agents.reduce((s,a)=>s+a.tok,0);const pr=store.get('price',3);h+='<div class="kick">BUGÜN</div><h2>Maliyet</h2><p class="sub">Toplam '+fmtT(tot)+' token. Birim fiyatı kendi planına göre gir.</p><form class="row"><input class="inp" name="p" type="number" step="0.1" min="0" value="'+pr+'" aria-label="1M token fiyatı (dolar)"><button class="btn">$ / 1M token</button></form><p class="sub" style="margin-top:10px">Tahmini: <b style="color:var(--acc)">$'+(tot/1e6*pr).toFixed(2)+'</b></p><table><thead><tr><th>Ajan</th><th>Model</th><th class="n">Token</th></tr></thead><tbody>'+[...agents].sort((a,b)=>b.tok-a.tok).map(a=>'<tr><td>'+esc(a.name)+'</td><td>'+esc(a.model)+'</td><td class="n">'+fmtT(a.tok)+'</td></tr>').join('')+'</tbody></table>'}
  if(k==='cal'){h+='<div class="kick">RUTİNLER</div><h2>Takvim</h2><p class="sub">Her gün otomatik çalışan işler.</p><table><tbody>'+CAL.map(c=>'<tr><td class="n" style="text-align:left;width:60px"><b>'+c[0]+'</b></td><td>'+esc(c[1])+'</td><td>'+esc(c[2])+'</td><td><button class="btn s" data-run="'+esc(c[1])+'|'+esc(c[2])+'">Şimdi çalıştır</button></td></tr>').join('')+'</tbody></table>'}
  if(k==='apr'){h+='<div class="kick">SENİN KARARIN</div><h2>Onay bekleyenler</h2>'+(approvals.length?approvals.map((p,i)=>'<div class="ap"><small>'+esc(p.a)+'</small><div>'+esc(p.t)+'</div><div class="btns"><button class="btn ok" data-ok="'+i+'">Onayla</button><button class="btn no" data-no="'+i+'">Reddet</button></div></div>').join(''):'<p class="sub">Bekleyen onay yok. Ekip işine devam ediyor.</p>')}
  panel.innerHTML=h;panel.querySelector('.x').onclick=()=>panel.style.display='none';
- panel.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{mem.splice(+b.dataset.del,1);store.set('mem',mem);openPanel('mem')});
- const f=panel.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();if(k==='mem'){mem.push(e.target.t.value.trim());store.set('mem',mem);feed('Hafıza','yeni not eklendi')}else store.set('price',+e.target.p.value||0);openPanel(k)};
+ panel.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{mem.splice(+b.dataset.del,1);store.set('mem_studio',mem);openPanel('mem')});
+ const f=panel.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();if(k==='mem'){mem.push(e.target.t.value.trim());store.set('mem_studio',mem);feed('Hafıza','yeni not eklendi')}else store.set('price',+e.target.p.value||0);openPanel(k)};
  panel.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{const [n,t]=b.dataset.run.split('|');work(agents.find(a=>a.name===n),t,rnd(10,16))});
  panel.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=()=>{const ok='ok' in b.dataset,i=+(b.dataset.ok??b.dataset.no),p=approvals.splice(i,1)[0];const a=agents.find(x=>x.name===p.a);feed('Sen',(ok?'onayladın: ':'reddettin: ')+p.t);if(a)work(a,ok?'Onaylandı, yayına alıyor':'Reddedildi, yeniden düzenliyor',rnd(8,14));updApr();openPanel('apr')});
 }
@@ -277,14 +280,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){hideCard();panel.style.displ
 function updApr(){$('#apn').textContent=approvals.length;$('#sA').textContent=approvals.length}
 
 // ---------- simülasyon ----------
-const PROP=[['Meta Reklam Uzmanı','Yeni kitle için A/B testi başlatma önerisi'],['Sosyal Medya','Yarınki 3 paylaşım hazır'],['Görsel Üretim Uzmanı','Kampanya görselleri yayına hazır'],['Trendyol Uzmanı','5 üründe %10 indirim önerisi'],['Video Editörü','Yeni Reels videosu yayına hazır']];
+const PROP=[['3D Modelci','Yeni spor araba modeli onaya hazır'],['Besteci','Galeri ana teması için 2 versiyon hazır'],['Yayın Yöneticisi','1.3 sürümünü App Store incelemesine gönderme onayı'],['Anlatı Yazarı','Pazarlıkçı müşteri diyalogları yazıldı'],['UI/UX Tasarımcısı','Yeni pazarlık ekranı tasarımı hazır'],['Oynanış Programcısı','Pazarlık sistemi test derlemesine alındı']];
 function tick(){const t=performance.now();
  agents.forEach(a=>{if(a.state==='work'){a.tok+=rnd(2e3,3e4);if(t>a.until){a.state='sleep';if(sel===a)showCard(a)}}});
- if(Math.random()<0.55){const a=pick(agents.slice(1));if(a.state!=='work'){if(Math.random()<0.4){feed('CEO','→ '+a.name+': '+a.tasks[0].toLocaleLowerCase('tr-TR'));work(ceo,'Görev dağıtıyor',3)}work(a,pick(a.tasks),rnd(8,20))}}
+ if(Math.random()<0.55){const a=pick(agents.slice(1));if(a.state!=='work'){if(Math.random()<0.4){feed(ceo.name,'→ '+a.name+': '+a.tasks[0].toLocaleLowerCase('tr-TR'));work(ceo,'Görev dağıtıyor',3)}work(a,pick(a.tasks),rnd(8,20))}}
  if(Math.random()<0.05&&approvals.length<5){const p=pick(PROP);approvals.push({a:p[0],t:p[1]});updApr();feed(p[0],'onay istedi')}
  const w=agents.filter(a=>a.state==='work').length,tot=agents.reduce((s,a)=>s+a.tok,0);
  $('#sW').textContent=w;$('#sS').textContent=agents.length-w;$('#sT').textContent='bugün toplam '+fmtT(tot)+' token';
- const g=statC.getContext('2d');g.fillStyle='#0d1826';g.fillRect(0,0,512,256);g.fillStyle='#ffd21f';g.font='700 26px Oswald,sans-serif';g.fillText('OFİS DURUMU',24,44);g.fillStyle='#fff';g.font='700 64px Oswald,sans-serif';[[w,'çalışıyor'],[agents.length-w,'uyuyor'],[approvals.length,'onay']].forEach((x,i)=>{g.fillStyle='#fff';g.font='700 64px Oswald,sans-serif';g.fillText(x[0],24+i*165,140);g.fillStyle='#9fb7cc';g.font='500 20px Inter,sans-serif';g.fillText(x[1],24+i*165,172)});g.fillStyle='#34d399';g.font='600 24px Inter,sans-serif';g.fillText(fmtT(tot)+' token',24,226);statT.needsUpdate=true;
+ const g=statC.getContext('2d');g.fillStyle='#0d1826';g.fillRect(0,0,512,256);g.fillStyle='#ffd21f';g.font='700 26px Oswald,sans-serif';g.fillText('STÜDYO DURUMU',24,44);g.fillStyle='#fff';g.font='700 64px Oswald,sans-serif';[[w,'çalışıyor'],[agents.length-w,'uyuyor'],[approvals.length,'onay']].forEach((x,i)=>{g.fillStyle='#fff';g.font='700 64px Oswald,sans-serif';g.fillText(x[0],24+i*165,140);g.fillStyle='#9fb7cc';g.font='500 20px Inter,sans-serif';g.fillText(x[1],24+i*165,172)});g.fillStyle='#34d399';g.font='600 24px Inter,sans-serif';g.fillText(fmtT(tot)+' token',24,226);statT.needsUpdate=true;
 }
 
 // ---------- döngü ----------
@@ -305,7 +308,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
  R.render(S,cam);placeLabels();requestAnimationFrame(loop)}
 // başlangıç durumu
 agents.forEach((a,i)=>{if(i%3===0)work(a,pick(a.tasks),rnd(6,20))});
-feedEl.innerHTML='';feed('CEO','Günaydın. Bugünün planı ekibe dağıtıldı.');
+feedEl.innerHTML='';feed(ceo.name,'Günaydın. Galerici 1.3 sprintinin bugünkü işleri ekibe dağıtıldı.');
 updApr();tick();setInterval(tick,2000);
 $('#load').remove();requestAnimationFrame(loop);
 }
